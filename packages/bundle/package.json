@@ -30,7 +30,7 @@
   },
   "dependencies": {
     "@drizzle-team/brocli": "^0.12.1",
-    "glob": "^13.0.6"
+    "glob": "^14.0.6"
   },
   "devDependencies": {
     "@verify-repo/cli": "workspace:*",
