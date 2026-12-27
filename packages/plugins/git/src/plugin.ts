@@ -56,7 +56,8 @@ export const git = (): RepoPlugin => ({
                 paths: [base],
               });
               const { simpleGit } = await import(simpleGitPath);
-              return simpleGit(root ?? process.cwd());
+              // Hooks can stage against a temporary index. Keep all other Git env guards.
+              return simpleGit(root ?? process.cwd(), { allowEnvironment: ["GIT_INDEX_FILE"] });
             } catch {
               // continue
             }
