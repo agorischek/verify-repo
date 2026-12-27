@@ -12,7 +12,7 @@ import {
 
 const require = createRequire(import.meta.url);
 
-type SimpleGit = ReturnType<typeof import("simple-git").default>;
+type SimpleGit = ReturnType<typeof import("simple-git").simpleGit>;
 
 export const git = (): RepoPlugin => ({
   name: "Git",
@@ -55,9 +55,9 @@ export const git = (): RepoPlugin => ({
               const simpleGitPath = require.resolve("simple-git", {
                 paths: [base],
               });
-              const simpleGitModule = await import(simpleGitPath);
-              const simpleGit = simpleGitModule.default || simpleGitModule;
-              return simpleGit(root ?? process.cwd());
+              const { simpleGit } = await import(simpleGitPath);
+              // Hooks can stage against a temporary index. Keep all other Git env guards.
+              return simpleGit(root ?? process.cwd(), { allowEnvironment: ["GIT_INDEX_FILE"] });
             } catch {
               // continue
             }
